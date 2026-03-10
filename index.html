@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Anvel</title>
+    <meta
+      name="description"
+      content="Minimal daily notes with per-day pages and universal tasks."
+    />
+    <link rel="icon" href="assets/favicon-empty-DfmpjiFp.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var savedTheme =
+            window.localStorage.getItem("anvel-theme") ||
+            window.localStorage.getItem("black.page-theme");
+          document.documentElement.setAttribute("data-theme", savedTheme || "dark");
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/fonts-DWmObMzG.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout" aria-label="Planner">
+      <aside class="panel dates-panel" aria-label="Dates">
+        <nav id="date-list" class="date-list" aria-label="Date list"></nav>
+      </aside>
+
+      <section class="panel notes-panel" aria-label="Notes for selected day">
+        <p id="selected-date-label" class="panel-label">Tuesday, 10 March</p>
+        <label class="sr-only" for="notes-input">Notes for the selected day</label>
+        <textarea
+          id="notes-input"
+          class="notes-input"
+          spellcheck="true"
+          placeholder="Write for this day."
+        ></textarea>
+      </section>
+
+      <aside class="panel tasks-panel" aria-label="Universal tasks">
+        <p class="panel-label">Universal tasks</p>
+        <form id="task-form" class="task-form">
+          <label class="sr-only" for="task-input">Add a universal task</label>
+          <input
+            id="task-input"
+            class="task-input"
+            name="task"
+            type="text"
+            maxlength="140"
+            autocomplete="off"
+            placeholder="Add universal task"
+          />
+        </form>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </aside>
+    </main>
+
+    <div id="settings-overlay" class="settings-overlay" hidden>
+      <div
+        id="settings-modal"
+        class="settings-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        tabindex="-1"
+      >
+        <div class="settings-head">
+          <p id="settings-title" class="settings-title">Settings</p>
+          <button id="settings-close" class="settings-close" type="button">close</button>
+        </div>
+
+        <div class="settings-grid">
+          <label class="settings-field">
+            <span>Before</span>
+            <input
+              id="range-before-input"
+              class="settings-input"
+              type="number"
+              min="0"
+              max="365"
+              inputmode="numeric"
+            />
+          </label>
+
+          <label class="settings-field">
+            <span>After</span>
+            <input
+              id="range-after-input"
+              class="settings-input"
+              type="number"
+              min="0"
+              max="365"
+              inputmode="numeric"
+            />
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <span class="settings-title">Theme</span>
+          <div class="settings-actions">
+            <button id="theme-dark-button" class="settings-button" type="button" data-theme-option="dark">
+              dark
+            </button>
+            <button id="theme-light-button" class="settings-button" type="button" data-theme-option="light">
+              light
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button id="export-data-button" class="settings-button" type="button">export</button>
+          <button id="import-data-button" class="settings-button" type="button">import</button>
+        </div>
+
+        <input id="import-file-input" type="file" accept=".json,application/json" hidden />
+      </div>
+    </div>
+
+    <div id="intro-overlay" class="settings-overlay" hidden>
+      <div
+        id="intro-modal"
+        class="settings-modal intro-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="intro-title"
+        tabindex="-1"
+      >
+        <div class="settings-head">
+          <p id="intro-title" class="settings-title">Controls</p>
+          <button id="intro-close" class="settings-close" type="button">close</button>
+        </div>
+
+        <p class="intro-caption">Type these in Universal tasks.</p>
+
+        <div class="intro-list" aria-label="Controls">
+          <div class="intro-row">
+            <span class="intro-key">S</span>
+            <span class="intro-text">settings</span>
+          </div>
+          <div class="intro-row">
+            <span class="intro-key">T</span>
+            <span class="intro-text">theme</span>
+          </div>
+          <div class="intro-row">
+            <span class="intro-key">R</span>
+            <span class="intro-text">reset scroll</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

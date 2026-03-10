@@ -1,0 +1,12 @@
+*
+!.gitignore
+!index.html
+!app.js
+!styles.css
+!apple-touch-icon.png
+!assets/
+assets/*
+!assets/favicon-empty-DfmpjiFp.ico
+!assets/fonts-DWmObMzG.css
+!fonts/
+!fonts/*
